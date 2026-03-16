@@ -15,7 +15,7 @@ PDF.js text extraction
        ↓
 Tesseract.js OCR (for scanned PDFs)
        ↓
-ML classifier (TensorFlow.js, runs in-browser)
+ML classifier (DeBERTa-v3 NER via ONNX Runtime Web)
        ↓
 Biomarker triples: { name, value, unit }
        ↓
@@ -56,22 +56,24 @@ No single parsing strategy covers all Australian pathology formats. Each lab use
 
 ### Approach
 
-A custom TensorFlow.js sequence classification model trained on synthetic corpora derived from real format patterns across seven providers. The model outputs biomarker name, raw value, and raw unit for each identified segment.
+DeBERTa-v3 fine-tuned as a Named Entity Recognition (NER) model, running in-browser via ONNX Runtime Web. The model identifies biomarker name, raw value, and raw unit as entities within the tokenised text sequence.
+
+A page classifier runs first to skip non-results pages (cover letters, consent forms, billing pages), so the NER model only processes relevant content.
 
 A post-processing layer handles:
-- Unit normalisation to a canonical form for trending
+- Unit normalisation to canonical form for trending
 - Reference range extraction and parsing
-- Confidence scoring (low-confidence extractions are flagged for user review)
+- Confidence scoring (low-confidence extractions flagged for user review)
 
 ### Accuracy
 
-98.8% extraction accuracy measured across 500 held-out real-world pathology PDFs with manually verified ground truth annotations.
+**99.58% F1 score** measured across 85 real-world pathology PDFs from 14 regions, with manually verified ground truth annotations.
 
 ---
 
 ## Biomarker database
 
-100+ biomarkers across categories:
+163+ biomarkers across 24 categories:
 
 - Full Blood Count (FBC/CBC)
 - Metabolic panel (glucose, HbA1c, insulin)
@@ -139,7 +141,7 @@ Built with Vite. Output is a static bundle of HTML, CSS, JS, and the ML model we
 
 Deployed to Vercel as a static site. No serverless functions, no API routes. The entire application is the static bundle.
 
-The TensorFlow.js model weights (~4MB) are served from the same static bundle and cached by the browser after first load.
+The ONNX model weights are served from the same static bundle and cached by the browser after first load.
 
 ---
 
