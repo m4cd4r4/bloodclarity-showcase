@@ -21,17 +21,19 @@ Built with a privacy-first constraint: all processing happens in the browser. No
 
 ## Screenshots
 
-**Dashboard with results**
+**Landing page**
 
-![Dashboard with results](screenshots/dashboard-with-results.png)
+![Landing page](screenshots/landing-desktop.png)
 
-**Dashboard — desktop**
+**Dashboard** - Health Score, biomarker counts, highlights, category overview
 
-![Dashboard desktop](screenshots/dashboard-desktop.png)
+![Dashboard](screenshots/dashboard-desktop.png)
 
-**Mobile view**
+**Mobile**
 
-![Mobile dashboard](screenshots/dashboard-mobile.png)
+| Landing | Dashboard |
+|---------|-----------|
+| ![Mobile landing](screenshots/landing-mobile.png) | ![Mobile dashboard](screenshots/dashboard-mobile.png) |
 
 ---
 
