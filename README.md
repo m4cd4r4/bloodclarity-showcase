@@ -2,8 +2,6 @@
 
 **Blood test interpretation. 31 international lab formats. 100% free. 100% private.**
 
-Live at [bloodclarity.com](https://bloodclarity.com)
-
 ![Status](https://img.shields.io/badge/status-Production-green.svg?style=flat-square)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20Local-purple.svg?style=flat-square)
 ![Price](https://img.shields.io/badge/price-Free-brightgreen.svg?style=flat-square)
@@ -186,6 +184,3 @@ The Vercel hosting serves only static assets - HTML, JS, and the ML model weight
 
 BloodClarity is for informational purposes only and does not constitute medical advice. Always consult with a qualified healthcare provider for interpretation of blood test results. Reference ranges may vary between laboratories.
 
----
-
-[bloodclarity.com](https://bloodclarity.com) · [support@bloodclarity.com](mailto:support@bloodclarity.com)
